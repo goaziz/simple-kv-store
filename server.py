@@ -29,7 +29,7 @@ class KVServer:
             # check stop_event periodically
             srv.settimeout(1.0)
 
-            threads = []
+            # threads = []
             try:
                 while not self.stop_event.is_set():
                     try:
@@ -38,7 +38,7 @@ class KVServer:
                         continue
                     t = threading.Thread(target=self._handle_client, args=(conn, addr), daemon=True)
                     t.start()
-                    threads.append(t)
+                    # threads.append(t)
             finally:
                 self.stop_event.set()
                 print("[server] shutting down...")
